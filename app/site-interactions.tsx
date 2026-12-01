@@ -37,6 +37,24 @@ export default function SiteInteractions() {
     previouslyFocused.current?.focus();
   }, []);
 
+  // Close the mobile menu after choosing a link, tapping outside it, or pressing Escape.
+  useEffect(() => {
+    const menu = document.querySelector<HTMLDetailsElement>(".nav-mobile");
+    if (!menu) return;
+    const close = () => { menu.open = false; };
+    const onClick = (event: MouseEvent) => {
+      if (!menu.open) return;
+      const target = event.target as Element | null;
+      if (!target?.closest(".nav-mobile") || target.closest(".nav-mobile nav a")) close();
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && menu.open) { close(); menu.querySelector("summary")?.focus(); }
+    };
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("click", onClick); document.removeEventListener("keydown", onKey); };
+  }, []);
+
   useEffect(() => {
     function onKeyDown(e: globalThis.KeyboardEvent) {
       const target = e.target;
