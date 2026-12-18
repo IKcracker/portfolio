@@ -81,6 +81,17 @@ function PortfolioContent() { return <div className="site">
     </div></section>
     <section id="experience" className="experience area" aria-labelledby="experience-title"><div className="container">
       <Kicker index="03">Experience</Kicker><div className="section-heading"><h2 id="experience-title">Where I&apos;ve <em>been building.</em></h2><p>From a coding academy tech lead to delivering client systems in production.</p></div>
+      <section id="certifications" className="certifications" aria-labelledby="certifications-title">
+        <h3 className="small-label" id="certifications-title">Professional certification</h3>
+        <div className="certification-card">
+          <Image src="/images/zoho-crm-certified.webp" alt="Gold Zoho CRM Certified badge" width={500} height={486} sizes="(max-width: 760px) 104px, 144px" className="certification-badge"/>
+          <div className="certification-copy">
+            <p className="certification-issuer">Zoho</p>
+            <h4>Zoho CRM Certified Developer</h4>
+            <p className="certification-id">Badge ID: bFe07iknZf</p>
+          </div>
+        </div>
+      </section>
       <ol className="timeline">{experience.map(role=><li className="timeline-item" key={role.organisation}>
         <div className="timeline-meta"><span className="index">{role.period}</span><h3>{role.organisation}</h3><p>{role.context}</p></div>
         <div className="timeline-body">
