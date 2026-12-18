@@ -66,3 +66,22 @@
   .case{padding:25px 0 26px}
   .case h3{margin:18px 0 10px}
 }
+
+/* Professional certification */
+.certifications{margin:0 0 48px}
+.certifications .small-label{margin:0 0 14px}
+.certification-card{display:flex;align-items:center;gap:30px;padding:22px 28px;border:1px solid var(--rule)}
+.certification-badge{display:block;width:144px;height:auto;flex:none;border-radius:12px}
+.certification-copy{min-width:0}
+.certification-issuer{font:500 10px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--olive);margin:0 0 9px}
+.certification-copy h4{font:500 32px/1.1 var(--serif);letter-spacing:-.035em;margin:0 0 10px;color:var(--ink)}
+.certification-id{font:500 12px/1.5 var(--mono);color:var(--body);margin:0;overflow-wrap:anywhere}
+@media(max-width:760px){
+  .certifications{margin-bottom:34px}
+  .certification-card{gap:16px;padding:16px}
+  .certification-badge{width:104px;border-radius:9px}
+  .certification-copy h4{font-size:24px}
+}
+@media(max-width:350px){
+  .certification-card{flex-direction:column;align-items:flex-start}
+}
